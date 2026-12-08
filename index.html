@@ -1198,6 +1198,13 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
   color: var(--orange);
 }
 
+/* ========== NAV: MID-SIZE SCREENS ========== */
+nav ul a { white-space: nowrap; }
+@media(max-width:1100px) and (min-width:769px) {
+  nav ul { gap: 1.3rem; }
+  nav ul a { letter-spacing: .12em; font-size: 0.75rem; }
+}
+
 /* ========== LARGE SCREENS ========== */
 @media(min-width:1400px) {
   .sec {
@@ -1523,10 +1530,11 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
           <li><a href="#menu">Nápojový lístek</a></li>
           <li><a href="#about">O nás</a></li>
           <li><a href="#reservation">Rezervace</a></li>
+          <li><a href="informace.html">Informace</a></li>
         </ul>
         <button class="nav-hamburger" id="nav-hamburger" onclick="toggleMobileMenu()" aria-label="Menu"><span></span><span></span><span></span></button>
       </nav>
-      <div class="nav-mobile-menu" id="nav-mobile-menu"><a href="#news" onclick="closeMobileMenu()">Novinky</a><a href="#menu" onclick="closeMobileMenu()">Nápojový lístek</a><a href="#about" onclick="closeMobileMenu()">O nás</a><a href="#reservation" onclick="closeMobileMenu()">Rezervace</a></div>
+      <div class="nav-mobile-menu" id="nav-mobile-menu"><a href="#news" onclick="closeMobileMenu()">Novinky</a><a href="#menu" onclick="closeMobileMenu()">Nápojový lístek</a><a href="#about" onclick="closeMobileMenu()">O nás</a><a href="#reservation" onclick="closeMobileMenu()">Rezervace</a><a href="informace.html" onclick="closeMobileMenu()">Informace</a></div>
     </header>
     <!-- ========== HLAVNÍ OBSAH ========== -->
     <main>
@@ -1663,27 +1671,26 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
         <li><a href="#menu">Nápojový lístek</a></li>
         <li><a href="#about">O nás</a></li>
         <li><a href="#reservation">Rezervace</a></li>
+        <li><a href="informace.html">Informace</a></li>
       </ul>
-      <p class="fcopy">© 2026 FÉNIX Pub & Music Bar<br><strong>Provozováno pod jménem Dominik Machač</strong><br>IČO: 23527013</p>
+      <p class="fcopy">© 2026 FÉNIX Pub & Music Bar<br><strong>Provozovatel: Dominik Machač</strong><br>Sídlo: Jánská 12/17, 767 01 Kroměříž · IČO: 23527013</p>
     </footer>
     <!-- ========== JAVASCRIPT / SPRÁVA WEBU ========== -->
     <script>
 // 01 / DATA & LOCAL STORAGE
-const MKEY='fenix_menu_v4';
+const MKEY='fenix_menu_v6';
 const R=(p,rows)=>rows.map((r,i)=>({id:p+(i+1),n:r[0],v:r[1],p:r[2]}));
 const DEF=[
   {id:'pivo',label:'Pivo',cats:[
     {id:'c1',name:'Pivo',items:R('a',[
-      ["Radegast rázná 10°","0,5 l","39,-"],["Radegast rázná 10°","0,3 l","28,-"],
-      ["Radegast ryze hořká 12°","0,5 l","44,-"],["Radegast ryze hořká 12°","0,3 l","31,-"],
+      ["Radegast rázná 10°","0,5 l","41,-"],["Radegast rázná 10°","0,3 l","28,-"],
+      ["Radegast ryze hořká 12°","0,5 l","46,-"],["Radegast ryze hořká 12°","0,3 l","31,-"],
       ["Pilsner Urquell ležák světlý","0,5 l","59,-"],["Pilsner Urquell ležák světlý","0,3 l","43,-"],
-      ["Trooper 11","0,4 l","49,-"],
-      ["Velkopopovický Kozel tmavý","0,5 l","41,-"],["Velkopopovický Kozel tmavý","0,3 l","29,-"],
+      ["Velkopopovický Kozel tmavý","0,5 l","43,-"],["Velkopopovický Kozel tmavý","0,3 l","29,-"],
       ["Frisco sudové","0,4 l","49,-"],["Proud ležák","0,4 l","48,-"],
       ["Birell pomelo grep","0,5 l","45,-"],["Birell pomelo grep","0,3 l","31,-"],
-      ["Frisco láhev","1 ks","45,-"],["Birell láhev, plech neochucený","0,5 l","35,-"],
-      ["Radegast rázná 10° plech","1 ks","41,-"],["Ochucená piva plech, láhev","1 ks","49,-"],
-      ["Cider Prager's alko, nealko","1 ks","59,-"]])},
+      ["Birell láhev, plech neochucený","0,5 l","35,-"],["Frisco láhev","1 ks","45,-"],
+      ["Radegast rázná 10° plech","1 ks","41,-"],["Ochucená piva plech, láhev","1 ks","49,-"]])},
   ]},
   {id:'vino',label:'Vína',cats:[
     {id:'c2',name:'Vína',items:R('b',[
@@ -1726,8 +1733,9 @@ const DEF=[
   {id:'food',label:'Jídlo',cats:[
     {id:'c13',name:'K zakousnutí',items:R('j',[
       ["Pizza dle nabídky","ks","169,-"],["Utopenec","ks","65,-"],["Hermelín, camembert nakládaný","ks","89,-"],
-      ["Brambůrky","ks","39,-"],["Cibulové kroužky","ks","39,-"],["Křupky","ks","35,-"],["Slaninové hranolky","ks","39,-"],
-      ["Sýrové mřížky","ks","39,-"],["Tyčinky dlouhé","ks","39,-"],["Arašídy","ks","25,-"],["Kešu","ks","40,-"],["Mandle","ks","40,-"]])},
+      ["Brambůrky","ks","45,-"],["Cibulové kroužky","ks","45,-"],["Křupky","ks","39,-"],["Slaninové hranolky","ks","45,-"],
+      ["Sýrové mřížky","ks","45,-"],["Tyčinky dlouhé","ks","45,-"],["Arašídy","ks","25,-"],["Kešu","ks","40,-"],["Mandle","ks","40,-"],
+      ["Nachos, dip sýrový nebo salsa","malá porce","79,-"],["Nachos, dip sýrový nebo salsa","velká porce","109,-"]])},
   ]},
 ];
 
