@@ -6,7 +6,7 @@
     <meta name="description" content="Informace o provozovateli FÉNIX Pub & Music Bar Kroměříž – IČO, sídlo, provozovna, prodej alkoholu, alergeny a ochrana osobních údajů.">
     <meta name="robots" content="index,follow">
     <meta name="theme-color" content="#0e0804">
-    <link rel="canonical" href="https://www.fenixbar.cz/informace.html">
+    <link rel="canonical" href="https://www.fenixbar.cz/informace">
     <link rel="icon" href="favicon.png">
     <title>Informace – FÉNIX Pub & Music Bar Kroměříž</title>
     <link rel="stylesheet" href="https://use.typekit.net/hbi3zst.css">
@@ -1514,18 +1514,18 @@ nav ul a { white-space: nowrap; }
   </head>
   <body>
     <header>
-      <nav id="mnav" aria-label="Hlavní navigace"><a href="index.html" class="nav-logo" aria-label="Zpět na úvod">
+      <nav id="mnav" aria-label="Hlavní navigace"><a href="/" class="nav-logo" aria-label="Zpět na úvod">
           <img src="fenixlogo.png" alt="FÉNIX Pub & Music Bar" height="48"></a>
         <ul>
-          <li><a href="index.html#news">Novinky</a></li>
-          <li><a href="index.html#menu">Nápojový lístek</a></li>
-          <li><a href="index.html#about">O nás</a></li>
-          <li><a href="index.html#reservation">Rezervace</a></li>
-          <li><a href="informace.html">Informace</a></li>
+          <li><a href="/#news">Novinky</a></li>
+          <li><a href="/#menu">Nápojový lístek</a></li>
+          <li><a href="/#about">O nás</a></li>
+          <li><a href="/#reservation">Rezervace</a></li>
+          <li><a href="/informace">Informace</a></li>
         </ul>
         <button class="nav-hamburger" id="nav-hamburger" onclick="toggleMobileMenu()" aria-label="Menu"><span></span><span></span><span></span></button>
       </nav>
-      <div class="nav-mobile-menu" id="nav-mobile-menu"><a href="index.html#news">Novinky</a><a href="index.html#menu">Nápojový lístek</a><a href="index.html#about">O nás</a><a href="index.html#reservation">Rezervace</a><a href="informace.html">Informace</a></div>
+      <div class="nav-mobile-menu" id="nav-mobile-menu"><a href="/#news">Novinky</a><a href="/#menu">Nápojový lístek</a><a href="/#about">O nás</a><a href="/#reservation">Rezervace</a><a href="/informace">Informace</a></div>
     </header>
     <main>
       <!-- ========== PRÁVNÍ INFORMACE ========== -->
@@ -1558,7 +1558,7 @@ nav ul a { white-space: nowrap; }
               <p>Tento web nesbírá osobní údaje prostřednictvím formulářů ani nepoužívá reklamní cookies. Návštěvnost měříme anonymně (Vercel Web Analytics). Rezervace probíhají přes Facebook nebo telefonicky; údaje z nich použijeme jen pro vyřízení rezervace.</p>
             </div>
           </div>
-          <a href="index.html" class="btn-main back-link"><span>← Zpět na hlavní stránku</span></a>
+          <a href="/" class="btn-main back-link"><span>← Zpět na hlavní stránku</span></a>
         </div>
       </section>
     </main>
@@ -1566,15 +1566,20 @@ nav ul a { white-space: nowrap; }
     <footer>
       <div class="fl">FÉNIX<small>Pub & Music Bar · Kroměříž</small></div>
       <ul class="flinks" aria-label="Odkazy v patičce">
-        <li><a href="index.html#news">Novinky</a></li>
-        <li><a href="index.html#menu">Nápojový lístek</a></li>
-        <li><a href="index.html#about">O nás</a></li>
-        <li><a href="index.html#reservation">Rezervace</a></li>
-        <li><a href="informace.html">Informace</a></li>
+        <li><a href="/#news">Novinky</a></li>
+        <li><a href="/#menu">Nápojový lístek</a></li>
+        <li><a href="/#about">O nás</a></li>
+        <li><a href="/#reservation">Rezervace</a></li>
+        <li><a href="/informace">Informace</a></li>
       </ul>
       <p class="fcopy">© 2026 FÉNIX Pub & Music Bar<br><strong>Provozovatel: Dominik Machač</strong><br>Sídlo: Jánská 12/17, 767 01 Kroměříž · IČO: 23527013</p>
     </footer>
     <script>
+function closeMobileMenu() {
+  document.getElementById('nav-hamburger').classList.remove('open');
+  document.getElementById('nav-mobile-menu').classList.remove('open');
+  document.body.style.overflow = '';
+}
 function toggleMobileMenu() {
   const btn = document.getElementById('nav-hamburger');
   const menu = document.getElementById('nav-mobile-menu');
@@ -1582,6 +1587,41 @@ function toggleMobileMenu() {
   menu.classList.toggle('open');
   document.body.style.overflow = menu.classList.contains('open') ? 'hidden' : '';
 }
+
+// CLEAN URLS: scroll to sections without adding #hash to the address bar
+(function () {
+  function go(hash, smooth) {
+    var t = null;
+    try { t = document.querySelector(hash); } catch (e) {}
+    if (!t) return false;
+    t.scrollIntoView({ behavior: smooth ? 'smooth' : 'auto' });
+    return true;
+  }
+  if (location.hash) {
+    var h = location.hash;
+    history.replaceState(null, '', location.pathname + location.search);
+    window.addEventListener('load', function () { go(h, false); });
+  }
+  window.addEventListener('hashchange', function () {
+    var h = location.hash;
+    history.replaceState(null, '', location.pathname + location.search);
+    go(h, true);
+  });
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest('a[href]');
+    if (!a) return;
+    var url = new URL(a.getAttribute('href'), location.href);
+    if (url.origin !== location.origin || !url.hash) return;
+    var here = location.pathname.replace(/index\.html$/, '');
+    var there = url.pathname.replace(/index\.html$/, '');
+    if (here !== there) return;
+    if (go(url.hash, true)) {
+      e.preventDefault();
+      history.replaceState(null, '', location.pathname + location.search);
+      if (typeof closeMobileMenu === 'function') closeMobileMenu();
+    }
+  });
+})();
     </script>
   </body>
 </html>
