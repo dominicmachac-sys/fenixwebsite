@@ -182,7 +182,9 @@ nav ul a:hover::after {
 
 /* ========== 04 / HERO ========== */
 #hero {
-  min-height: 100vh;
+  /* shorter hero: leaves room so the moving banner below is visible on load */
+  min-height: clamp(440px, calc(100vh - 140px), 680px);
+  min-height: clamp(440px, calc(100svh - 140px), 680px);
   position: relative;
   display: flex;
   align-items: center;
@@ -1513,6 +1515,26 @@ nav ul a { white-space: nowrap; }
   .nav-logo img {
     height: 36px;
     max-width: 150px;
+  }
+}
+
+/* ========== HERO: LOW / LANDSCAPE SCREENS ========== */
+@media(max-height:560px) and (orientation:landscape) {
+  #hero {
+    min-height: calc(100vh - 80px);
+    min-height: calc(100svh - 80px);
+  }
+  .hero-inner {
+    padding: 4.75rem 2rem 1rem;
+  }
+  .hero-tag {
+    margin-bottom: .8rem;
+  }
+  .hero-logo {
+    width: auto;
+    max-width: min(600px,85vw);
+    max-height: 30vh;
+    max-height: 30svh;
   }
 }
     </style>
