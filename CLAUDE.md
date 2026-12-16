@@ -17,7 +17,7 @@ S majitelem komunikuj česky. Všechny texty na webu jsou česky.
 - `informace.html` – podstránka „Informace“ (právní údaje o provozovateli, prodej alkoholu, alergeny, spotřebitelské spory, osobní údaje a cookies). Používá stejné CSS jako hlavní stránka (zkopírované v jejím `<style>`); změny designu sdílených částí (navigace, patička) proveď v obou souborech.
 - `vercel.json` – `cleanUrls: true`, `trailingSlash: false`.
 - `robots.txt`, `sitemap.xml` – doména `https://www.fenixbar.cz`. Novou podstránku přidej do sitemapy.
-- `fonts/` – BenguiatStd-Medium, Futura Medium. Obrázky: `fenixlogo.png` (logo v patičce), `fenixfotka.jpg` (fotka v hero, na webu s průhledností 50 % přes tmavé pozadí), `favicon.png`, `thumbnail.png`.
+- `fonts/` – BenguiatStd-Medium, Futura Medium. Obrázky: `fenixlogo.png` (logo v patičce), `fenixfotka.jpg` (fotka v hero, na webu s průhledností 40 % přes tmavé pozadí), `favicon.png`, `thumbnail.png`.
 - `piva/` – loga piv pro pás „Jaká piva točíme?“ (`radegast.png`, `pilsner-urquell.png`, `kozel.png`).
 
 ## Pravidla, která nesmíš porušit
