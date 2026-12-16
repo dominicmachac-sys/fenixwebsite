@@ -13,22 +13,31 @@ S majitelem komunikuj česky. Všechny texty na webu jsou česky.
 
 ## Soubory
 
-- `index.html` – celý hlavní web v jednom souboru: CSS v `<style>`, HTML, JavaScript dole. Sekce jsou označené komentáři (`/* ========== 04 / HERO ========== */`, `<!-- ========== NÁPOJOVÝ LÍSTEK ========== -->`, `// 01 / DATA & LOCAL STORAGE` …).
-- `informace.html` – podstránka „Informace“ (právní údaje o provozovateli, prodej alkoholu, alergeny, spotřebitelské spory, osobní údaje a cookies). Používá stejné CSS jako hlavní stránka (zkopírované v jejím `<style>`); změny designu sdílených částí (navigace, patička) proveď v obou souborech.
+- `index.html` – hlavní stránka: HTML a dole JavaScript (lístek, editor, CLEAN URLS). Sekce jsou označené komentáři (`<!-- ========== NÁPOJOVÝ LÍSTEK ========== -->`, `// 01 / DATA & LOCAL STORAGE` …).
+- `informace.html` – podstránka „Informace“ (právní údaje o provozovateli, prodej alkoholu, alergeny, spotřebitelské spory, osobní údaje a cookies). Navigace a patička mají stejné HTML jako na hlavní stránce; když je měníš, uprav obě stránky.
+- `assets/site.css` – styly FÉNIXu sdílené oběma stránkami (barvy, písma, hero, běžící pás, novinky, lístek, rezervace, podstránka Informace). Sekce jsou označené komentáři (`/* ========== 03 / HERO ========== */` …).
+- `assets/system.css`, `system.js`, `motion/`, `layout/`, `ui/`, `moments/` – systém vzhledu převzatý ze skillu `design-taste-frontend` (`.claude/skills/design-taste-frontend`). Tyto soubory needituj, změny dělej v `assets/site.css`.
 - `vercel.json` – `cleanUrls: true`, `trailingSlash: false`.
 - `robots.txt`, `sitemap.xml` – doména `https://www.fenixbar.cz`. Novou podstránku přidej do sitemapy.
-- `fonts/` – BenguiatStd-Medium, Futura Medium. Obrázky: `fenixlogo.png`, `fenixfotka.png`, `favicon.png`, `thumbnail.png`.
+- `fonts/` – BenguiatStd-Medium, Futura Medium (na webu se nenačítají; nadpisy jsou v ITC Benguiat z Adobe Fonts, text ve Figtree z Google Fonts). Obrázky: `fenixlogo.png` (navigace), `fenix-hero-logo.png` (logo v hero), `fenixfotka.png` (originální fotka baru v hero), `favicon.png`, `thumbnail.png`.
+- `.vercelignore` – `.claude`, `.taste-skill`, `skills-lock.json` a CLAUDE.md se na fenixbar.cz nenasazují.
 
 ## Pravidla, která nesmíš porušit
 
 - **Čisté adresy:** odkazy piš jako `/` a `/informace`, nikdy `index.html` ani `informace.html`. Odkazy na sekce hlavní stránky z podstránky: `/#menu` apod. Skript „CLEAN URLS“ na konci obou stránek posouvá na sekce bez `#` v adresním řádku – zachovej ho.
 - **Cookiebot musí zůstat první `<script>` v `<head>`** na všech stránkách (hned za `<meta charset>`). V patičce je odkaz „Nastavení cookies“ (`javascript:Cookiebot.renew()`). Nová stránka musí mít obojí.
 - **Navigace:** položky Novinky, Nápojový lístek, O nás, Rezervace, Informace – v hlavičce (desktop i mobilní menu) i v patičce, na všech stránkách.
-- **Hero:** výška `clamp(440px, calc(100svh - 140px), 680px)`, aby byl hned pod ním vidět oranžový běžící pás. Pro nízké obrazovky na šířku je blok `HERO: LOW / LANDSCAPE SCREENS` na konci CSS.
+- **Hero:** originální fotka baru `fenixfotka.png` a výška `clamp(440px, calc(100svh - 140px), 680px)`, aby byl hned pod ním vidět oranžový běžící pás. Pro nízké obrazovky na šířku je blok `HERO: LOW / LANDSCAPE SCREENS` v `assets/site.css`. Fotku ani výšku neměň bez souhlasu majitele.
+- **Barvy:** oranžová `#ff6323`, světlý text (warm ivory) `#ffdfa1`, podklad `#0e0804` (tokeny v `assets/site.css`).
+
+## Skill design-taste-frontend
+
+- Vzhled webu vychází ze skillu `design-taste-frontend` (nainstalovaný v `.claude/skills/`). Při úpravách vzhledu ho použij a pusť jeho kontroly (`copy-lint.mjs`, `consistency.mjs`, `gate.mjs`).
+- Pravidla z tohoto souboru mají před skillem přednost: skutečná adresa s číslem popisným, telefon a IČO zůstávají, fotky z fotobank se nevydávají za FÉNIX, hero a jeho výška zůstávají. Výjimky z kontrol skillu jsou zapsané s důvodem v `.taste-skill/waivers.json`.
 
 ## Nápojový lístek
 
-- Data jsou v poli `const DEF=[…]` v `index.html` (sekce `// 01 / DATA & LOCAL STORAGE`). Položka: `["Název","objem/ks","cena,-"]`.
+- Data jsou v poli `const DEF=[…]` v `index.html` (sekce `// 01 / DATA & LOCAL STORAGE`). Položka: `["Název","objem/ks","cena,-"]`. Na webu se ukazuje celý lístek najednou jako text ve skupinách (bez záložek); každá kategorie je jedna skupina.
 - Ceny piš ve formátu `41,-`, objemy `0,5 l`, kusy `1 ks`.
 - **Při každé změně lístku zvyš verzi klíče `MKEY`** (`fenix_menu_v6` → `fenix_menu_v7` …). Jinak prohlížeče, které mají uloženou starší verzi z editoru „Upravit lístek“, ukážou staré ceny.
 - Zdrojem pravdy je tištěný ceník (majitel posílá fotky). Pořadí položek drž podle něj. Položky, které na ceníku nejsou, neodstraňuj bez potvrzení.

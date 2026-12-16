@@ -1,0 +1,5 @@
+[
+  { "check": "copy-headings", "target": "h2#menu-h", "reason": "Czech heading 'Nápojový lístek' names the drinks menu; the checker's noun list is English only" },
+  { "check": "hero-screen", "target": "section#hero", "reason": "the owner asked to keep the hero photograph and its height clamp(440px, 100svh - 140px, 680px) so the orange tape shows under it (CLAUDE.md)" },
+  { "check": "section-height", "target": "section#menu", "reason": "the whole price list (over 90 items from the owner's printed menu) is text and runs past two screens; tabs are banned on a place" }
+]
