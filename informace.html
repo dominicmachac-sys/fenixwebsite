@@ -189,14 +189,9 @@ section[id] { scroll-margin-top: 72px; }
 .card { background: var(--card); border: 1px solid var(--line); border-radius: 4px; }
 .card-hover { transition: transform .2s ease, border-color .2s ease; }
 .card-hover:hover { transform: translateY(-3px); border-color: rgba(255,99,35,.55); }
-@keyframes reveal-up { from { opacity: 0; transform: translateY(56px); } to { opacity: 1; transform: none; } }
-@supports (animation-timeline: view()) {
-  .reveal { animation: reveal-up linear both; animation-timeline: view(); animation-range: entry 0% entry 55%; }
-  .reveal-late { animation-range: entry 15% entry 75%; }
-}
-/* fallback for browsers without scroll-driven animations (class added by JS) */
-.js-reveal .reveal { transition: opacity .8s ease, transform .8s cubic-bezier(.2,.7,.2,1); }
-.js-reveal .reveal:not(.in) { opacity: 0; transform: translateY(56px); }
+/* elements get the class "rv" from JS (no JS = everything visible) */
+.js-reveal .rv { transition: opacity .9s ease, transform .9s cubic-bezier(.2,.7,.2,1); }
+.js-reveal .rv:not(.in) { opacity: 0; transform: translateY(48px); }
 
 /* ========== 08 / LEGAL PAGE ========== */
 #legal { background: rgba(22,12,6,.55); padding-bottom: 112px; min-height: calc(100vh - 220px); }
@@ -224,8 +219,8 @@ section[id] { scroll-margin-top: 72px; }
 /* ========== REDUCED MOTION ========== */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .glow-blob, .tape-track, .brands-track, .vinyl, .reveal { animation: none !important; }
-  .js-reveal .reveal:not(.in) { opacity: 1; transform: none; }
+  .glow-blob, .tape-track, .brands-track, .vinyl { animation: none !important; }
+  .js-reveal .rv:not(.in) { opacity: 1; transform: none; }
   .navlink, .navlink::after, .btn-fill, .btn-line, .btn-dark, .card-hover, .footer-links a::after { transition: none !important; }
   .btn-fill:hover, .btn-line:hover, .btn-dark:hover, .card-hover:hover { transform: none; }
 }
@@ -251,7 +246,7 @@ section[id] { scroll-margin-top: 72px; }
             <p class="lbl">Provozovatel &amp; právní informace</p>
             <h1 class="st">Informace</h1>
             <div class="legal-grid">
-              <article class="legal-box card reveal">
+              <article class="legal-box card">
                 <h2>Údaje o provozovateli</h2>
                 <dl>
                   <dt>Provozovatel</dt><dd>Dominik Machač</dd>
@@ -263,13 +258,13 @@ section[id] { scroll-margin-top: 72px; }
                 </dl>
                 <p class="legal-note">Fyzická osoba podnikající dle živnostenského zákona, zapsaná v živnostenském rejstříku.</p>
               </article>
-              <article class="legal-box card reveal reveal-late">
+              <article class="legal-box card">
                 <h2>Prodej a ceny</h2>
                 <p><strong>Alkoholické nápoje neprodáváme a nepodáváme osobám mladším 18 let</strong> ani osobám zjevně pod vlivem alkoholu. Obsluha je oprávněna požádat o prokázání věku.</p>
                 <p>Ceny jsou uvedeny v Kč a jsou konečné. Platit lze hotově nebo kartou.</p>
                 <p><strong>Informace o alergenech</strong> v nabízených pokrmech a nápojích vám sdělí obsluha.</p>
               </article>
-              <article class="legal-box card reveal reveal-late">
+              <article class="legal-box card">
                 <h2>Spotřebitelé a osobní údaje</h2>
                 <p>Případné stížnosti řešte prosím přímo s obsluhou nebo na výše uvedeném telefonu. K mimosoudnímu řešení spotřebitelských sporů je příslušná Česká obchodní inspekce, <a href="https://adr.coi.gov.cz/" target="_blank" rel="noopener">adr.coi.gov.cz</a>.</p>
                 <p>Tento web nesbírá osobní údaje prostřednictvím formulářů. Cookies, které nejsou nezbytné pro chod webu, ukládáme jen s vaším souhlasem; souhlas můžete kdykoli změnit nebo odvolat přes odkaz <a href="javascript:Cookiebot.renew()">Nastavení cookies</a> v patičce. Návštěvnost měříme anonymně (Vercel Web Analytics). Rezervace probíhají přes Facebook nebo telefonicky; údaje z nich použijeme jen pro vyřízení rezervace.</p>
@@ -296,18 +291,27 @@ section[id] { scroll-margin-top: 72px; }
       </footer>
     </div>
     <script>
-// 01 / REVEAL ON SCROLL (fallback for browsers without CSS scroll-driven animations)
+// 01 / // REVEAL ON SCROLL: sections and cards slide in as they come into view
 (function () {
   if (!('IntersectionObserver' in window)) return;
-  if (window.CSS && CSS.supports && CSS.supports('animation-timeline: view()')) return;
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var els = document.querySelectorAll('.sec .wrap > .lbl, .sec .wrap > .st, .legal-grid > .legal-box, .back-link');
+  if (!els.length) return;
   document.documentElement.classList.add('js-reveal');
+  els.forEach(function (el) { el.classList.add('rv'); });
   var io = new IntersectionObserver(function (entries) {
+    var n = 0;
     entries.forEach(function (en) {
-      if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); }
+      if (!en.isIntersecting) return;
+      var el = en.target, d = Math.min(n++, 6) * 110;
+      io.unobserve(el);
+      el.style.transitionDelay = d + 'ms';
+      el.classList.add('in');
+      // afterwards hand the element back to its own hover transitions
+      setTimeout(function () { el.classList.remove('rv', 'in'); el.style.transitionDelay = ''; }, d + 1100);
     });
-  }, { rootMargin: '0px 0px -8% 0px' });
-  document.querySelectorAll('.reveal').forEach(function (el) { io.observe(el); });
+  }, { rootMargin: '0px 0px -10% 0px' });
+  els.forEach(function (el) { io.observe(el); });
 })();
 
 // CLEAN URLS: scroll to sections without adding #hash to the address bar

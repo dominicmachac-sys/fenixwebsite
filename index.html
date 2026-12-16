@@ -244,14 +244,9 @@ section[id] { scroll-margin-top: 72px; }
 .card { background: var(--card); border: 1px solid var(--line); border-radius: 4px; }
 .card-hover { transition: transform .2s ease, border-color .2s ease; }
 .card-hover:hover { transform: translateY(-3px); border-color: rgba(255,99,35,.55); }
-@keyframes reveal-up { from { opacity: 0; transform: translateY(56px); } to { opacity: 1; transform: none; } }
-@supports (animation-timeline: view()) {
-  .reveal { animation: reveal-up linear both; animation-timeline: view(); animation-range: entry 0% entry 55%; }
-  .reveal-late { animation-range: entry 15% entry 75%; }
-}
-/* fallback for browsers without scroll-driven animations (class added by JS) */
-.js-reveal .reveal { transition: opacity .8s ease, transform .8s cubic-bezier(.2,.7,.2,1); }
-.js-reveal .reveal:not(.in) { opacity: 0; transform: translateY(56px); }
+/* elements get the class "rv" from JS (no JS = everything visible) */
+.js-reveal .rv { transition: opacity .9s ease, transform .9s cubic-bezier(.2,.7,.2,1); }
+.js-reveal .rv:not(.in) { opacity: 0; transform: translateY(48px); }
 
 /* ========== 08 / HERO ========== */
 #hero {
@@ -547,8 +542,8 @@ section[id] { scroll-margin-top: 72px; }
 /* ========== REDUCED MOTION ========== */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .glow-blob, .tape-track, .brands-track, .vinyl, .reveal { animation: none !important; }
-  .js-reveal .reveal:not(.in) { opacity: 1; transform: none; }
+  .glow-blob, .tape-track, .brands-track, .vinyl { animation: none !important; }
+  .js-reveal .rv:not(.in) { opacity: 1; transform: none; }
   .navlink, .navlink::after, .btn-fill, .btn-line, .btn-dark, .card-hover, .footer-links a::after { transition: none !important; }
   .btn-fill:hover, .btn-line:hover, .btn-dark:hover, .card-hover:hover { transform: none; }
 }
@@ -592,14 +587,14 @@ section[id] { scroll-margin-top: 72px; }
         </div>
         <!-- ========== NOVINKY ========== -->
         <section id="news" class="sec">
-          <div class="wrap reveal">
+          <div class="wrap">
             <p class="lbl">Aktuálně</p>
             <div class="news-head">
               <h2 class="st">Novinky</h2>
               <a class="news-all" href="https://www.facebook.com/fenixbar.km/" target="_blank" rel="noopener">Všechny akce na Facebooku →</a>
             </div>
             <div class="news-grid">
-            <article class="nc card card-hover reveal reveal-late">
+            <article class="nc card card-hover">
               <div class="nc-top">
                 <div class="nc-date"><div class="nc-day">26</div><div class="nc-month">pro</div></div>
                 <div class="nc-body">
@@ -610,7 +605,7 @@ section[id] { scroll-margin-top: 72px; }
               </div>
               <span class="nc-tag">Vstup zdarma</span>
             </article>
-            <article class="nc card card-hover reveal reveal-late">
+            <article class="nc card card-hover">
               <div class="nc-top">
                 <div class="nc-date"><div class="nc-day">31</div><div class="nc-month">pro</div></div>
                 <div class="nc-body">
@@ -621,7 +616,7 @@ section[id] { scroll-margin-top: 72px; }
               </div>
               <span class="nc-tag">Rezervace nutná</span>
             </article>
-            <article class="nc card card-hover reveal reveal-late">
+            <article class="nc card card-hover">
               <div class="nc-top">
                 <div class="nc-date"><div class="nc-day">St</div><div class="nc-month">týdně</div></div>
                 <div class="nc-body">
@@ -637,18 +632,18 @@ section[id] { scroll-margin-top: 72px; }
         </section>
         <!-- ========== PIVA NA ČEPU ========== -->
         <section class="beers" aria-labelledby="beers-h">
-          <div class="beers-head reveal">
+          <div class="beers-head">
             <p class="lbl">Na čepu</p>
             <h2 class="st" id="beers-h">Jaká piva točíme?</h2>
           </div>
           <ul class="sr-only"><li>Radegast</li><li>Pilsner Urquell</li><li>Velkopopovický Kozel</li></ul>
-          <div class="brands reveal reveal-late" aria-hidden="true">
+          <div class="brands" aria-hidden="true">
             <div class="brands-track"><div class="brands-half"><span class="brand"><img src="piva/radegast.png" alt="" width="251" height="171" loading="lazy"></span><span class="brand"><img src="piva/pilsner-urquell.png" alt="" width="467" height="360" loading="lazy"></span><span class="brand"><img src="piva/kozel.png" alt="" width="315" height="260" loading="lazy"></span><span class="brand"><img src="piva/radegast.png" alt="" width="251" height="171" loading="lazy"></span><span class="brand"><img src="piva/pilsner-urquell.png" alt="" width="467" height="360" loading="lazy"></span><span class="brand"><img src="piva/kozel.png" alt="" width="315" height="260" loading="lazy"></span><span class="brand"><img src="piva/radegast.png" alt="" width="251" height="171" loading="lazy"></span><span class="brand"><img src="piva/pilsner-urquell.png" alt="" width="467" height="360" loading="lazy"></span><span class="brand"><img src="piva/kozel.png" alt="" width="315" height="260" loading="lazy"></span><span class="brand"><img src="piva/radegast.png" alt="" width="251" height="171" loading="lazy"></span><span class="brand"><img src="piva/pilsner-urquell.png" alt="" width="467" height="360" loading="lazy"></span><span class="brand"><img src="piva/kozel.png" alt="" width="315" height="260" loading="lazy"></span><span class="brand"><img src="piva/radegast.png" alt="" width="251" height="171" loading="lazy"></span><span class="brand"><img src="piva/pilsner-urquell.png" alt="" width="467" height="360" loading="lazy"></span><span class="brand"><img src="piva/kozel.png" alt="" width="315" height="260" loading="lazy"></span></div><div class="brands-half"><span class="brand"><img src="piva/radegast.png" alt="" width="251" height="171" loading="lazy"></span><span class="brand"><img src="piva/pilsner-urquell.png" alt="" width="467" height="360" loading="lazy"></span><span class="brand"><img src="piva/kozel.png" alt="" width="315" height="260" loading="lazy"></span><span class="brand"><img src="piva/radegast.png" alt="" width="251" height="171" loading="lazy"></span><span class="brand"><img src="piva/pilsner-urquell.png" alt="" width="467" height="360" loading="lazy"></span><span class="brand"><img src="piva/kozel.png" alt="" width="315" height="260" loading="lazy"></span><span class="brand"><img src="piva/radegast.png" alt="" width="251" height="171" loading="lazy"></span><span class="brand"><img src="piva/pilsner-urquell.png" alt="" width="467" height="360" loading="lazy"></span><span class="brand"><img src="piva/kozel.png" alt="" width="315" height="260" loading="lazy"></span><span class="brand"><img src="piva/radegast.png" alt="" width="251" height="171" loading="lazy"></span><span class="brand"><img src="piva/pilsner-urquell.png" alt="" width="467" height="360" loading="lazy"></span><span class="brand"><img src="piva/kozel.png" alt="" width="315" height="260" loading="lazy"></span><span class="brand"><img src="piva/radegast.png" alt="" width="251" height="171" loading="lazy"></span><span class="brand"><img src="piva/pilsner-urquell.png" alt="" width="467" height="360" loading="lazy"></span><span class="brand"><img src="piva/kozel.png" alt="" width="315" height="260" loading="lazy"></span></div></div>
           </div>
         </section>
         <!-- ========== NÁPOJOVÝ LÍSTEK ========== -->
         <section id="menu" class="sec">
-          <div class="wrap reveal">
+          <div class="wrap">
             <p class="lbl">Co nabízíme</p>
             <h2 class="st">Nápojový lístek</h2>
             <div id="menu-tabs" aria-label="Kategorie lístku"></div>
@@ -657,7 +652,7 @@ section[id] { scroll-margin-top: 72px; }
         </section>
         <!-- ========== O NÁS ========== -->
         <section id="about" class="sec">
-          <div class="wrap about-grid reveal">
+          <div class="wrap about-grid">
             <div>
               <p class="lbl">Náš příběh</p>
               <h2 class="st">O nás</h2>
@@ -679,7 +674,7 @@ section[id] { scroll-margin-top: 72px; }
         </section>
         <!-- ========== OTEVÍRACÍ DOBA ========== -->
         <section class="sec hours" aria-labelledby="hours-h">
-          <div class="wrap hours-row reveal">
+          <div class="wrap hours-row">
             <h2 class="st" id="hours-h">Otevírací<br>doba</h2>
             <div class="days">
             <div class="day"><div class="day-n">Pondělí</div><div class="day-t">16:00<br>02:00</div></div>
@@ -694,7 +689,7 @@ section[id] { scroll-margin-top: 72px; }
         </section>
         <!-- ========== REZERVACE A KONTAKT ========== -->
         <section id="reservation" class="sec">
-          <div class="wrap reveal">
+          <div class="wrap">
             <p class="lbl">Přijďte k nám</p>
             <h2 class="st">Rezervace &amp; kontakt</h2>
             <div class="res-grid">
@@ -994,18 +989,27 @@ function saveMenu() {
 // closeMobileMenu stays because the CLEAN URLS script calls it when it exists.
 function closeMobileMenu() {}
 
-// 06 / REVEAL ON SCROLL (fallback for browsers without CSS scroll-driven animations)
+// 06 / // REVEAL ON SCROLL: sections and cards slide in as they come into view
 (function () {
   if (!('IntersectionObserver' in window)) return;
-  if (window.CSS && CSS.supports && CSS.supports('animation-timeline: view()')) return;
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var els = document.querySelectorAll('.hero-inner > *, .sec .wrap > .lbl, .sec .wrap > .st, .news-head, .news-grid > .nc, .beers-head > *, .brands, #menu-tabs, #menu-panels, .about-grid > div:first-child > *, .stats > .stat, .vinyl-wrap, .hours-row > .st, .days > .day, .ci > .ci-row, .res-side > .res-card');
+  if (!els.length) return;
   document.documentElement.classList.add('js-reveal');
+  els.forEach(function (el) { el.classList.add('rv'); });
   var io = new IntersectionObserver(function (entries) {
+    var n = 0;
     entries.forEach(function (en) {
-      if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); }
+      if (!en.isIntersecting) return;
+      var el = en.target, d = Math.min(n++, 6) * 110;
+      io.unobserve(el);
+      el.style.transitionDelay = d + 'ms';
+      el.classList.add('in');
+      // afterwards hand the element back to its own hover transitions
+      setTimeout(function () { el.classList.remove('rv', 'in'); el.style.transitionDelay = ''; }, d + 1100);
     });
-  }, { rootMargin: '0px 0px -8% 0px' });
-  document.querySelectorAll('.reveal').forEach(function (el) { io.observe(el); });
+  }, { rootMargin: '0px 0px -10% 0px' });
+  els.forEach(function (el) { io.observe(el); });
 })();
 
 // 07 / INITIALIZATION
