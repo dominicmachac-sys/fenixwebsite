@@ -270,10 +270,18 @@ section[id] { scroll-margin-top: 72px; }
 .hero-btns a { font-family: var(--serif); font-weight: 500; font-size: 17px; letter-spacing: .1em; }
 .hero-btns .btn-fill { padding: 15px 32px; }
 .hero-btns .btn-line { padding: 13px 30px; border-width: 2px; }
+/* phones: smaller logo, texts and buttons, all in one column as wide as the logo (owner's request) */
 @media (max-width: 480px) {
-  #hero { padding-top: 40px; padding-bottom: 40px; }
-  .hero-tag { font-size: 12px; letter-spacing: .35em; }
-  .hero-text { font-size: 16px; }
+  #hero { padding-top: 32px; padding-bottom: 32px; --hero-w: min(260px, 70vw); }
+  .hero-inner { width: var(--hero-w); gap: 26px; }
+  .hero-tag { font-size: calc(var(--hero-w) * .0375); white-space: nowrap; letter-spacing: .3em; margin-right: -.3em; margin-bottom: -8px; }
+  .hero-logo { width: 100%; }
+  .hero-text { font-size: 15px; line-height: 1.6; max-width: none; width: 100%; text-wrap: pretty; }
+  .hero-text b { display: block; }
+  .hero-btns { flex-direction: column; align-items: stretch; width: 100%; gap: 12px; margin-top: 4px; }
+  .hero-btns a { font-size: 14px; text-align: center; }
+  .hero-btns .btn-fill { padding: 13px 12px; }
+  .hero-btns .btn-line { padding: 11px 10px; }
 }
 
 /* ========== 09 / RUNNING TAPE ========== */
@@ -292,6 +300,17 @@ section[id] { scroll-margin-top: 72px; }
 .tape-half span { padding-right: 40px; }
 .tape-half .sep { opacity: .45; }
 @keyframes tape { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+/* phones: a smaller tape so it matches the hero texts (owner's request) */
+@media (max-width: 480px) {
+  .tape { padding: 8px 0; }
+  .tape-track { font-size: 15px; letter-spacing: .06em; }
+  .tape-half span { padding-right: 22px; }
+}
+@media (max-height: 560px) and (orientation: landscape) {
+  .tape { padding: 8px 0; }
+  .tape-track { font-size: 16px; }
+  .tape-half span { padding-right: 26px; }
+}
 
 /* ========== 10 / NEWS ========== */
 #news { background: rgba(22,12,6,.55); }
@@ -533,18 +552,18 @@ section[id] { scroll-margin-top: 72px; }
   }
   .hero-inner { gap: 8px; }
   .hero-btns { margin-top: 2px; }
-  .hero-btns a { padding-top: 12px; padding-bottom: 12px; }
-  .hero-logo { width: auto; max-width: min(600px, 85vw); max-height: 22vh; max-height: 22svh; }
-  .hero-text { font-size: 15px; }
+  .hero-tag { font-size: 11px; letter-spacing: .3em; }
+  .hero-btns a { font-size: 14px; }
+  .hero-btns .btn-fill { padding: 11px 22px; }
+  .hero-btns .btn-line { padding: 9px 20px; }
+  .hero-logo { width: auto; max-width: min(600px, 85vw); max-height: 18vh; max-height: 18svh; }
+  .hero-text { font-size: 14px; }
 }
 
 /* ========== HERO: SMALL PHONES (hero + tape must fit the first screen) ========== */
 @media (max-width: 480px) and (max-height: 700px) and (orientation: portrait) {
   #hero { padding-top: 16px; padding-bottom: 16px; }
-  .hero-inner { gap: 12px; }
-  .hero-tag { font-size: 12px; }
-  .hero-text { font-size: 15px; }
-  .hero-btns a { padding-top: 12px; padding-bottom: 12px; }
+  .hero-inner { gap: 18px; }
 }
 
 /* ========== REDUCED MOTION ========== */
@@ -642,7 +661,7 @@ section[id] { scroll-margin-top: 72px; }
         <section class="beers" aria-labelledby="beers-h">
           <div class="beers-head">
             <p class="lbl">Na čepu</p>
-            <h2 class="st" id="beers-h">Jaká piva točíme?</h2>
+            <h2 class="st" id="beers-h">Jaká piva čepujeme?</h2>
           </div>
           <ul class="sr-only"><li>Radegast</li><li>Pilsner Urquell</li><li>Velkopopovický Kozel</li></ul>
           <div class="brands" aria-hidden="true">
