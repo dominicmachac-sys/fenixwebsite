@@ -18,7 +18,7 @@ S majitelem komunikuj česky. Všechny texty na webu jsou česky.
 - `vercel.json` – `cleanUrls: true`, `trailingSlash: false`.
 - `robots.txt`, `sitemap.xml` – doména `https://www.fenixbar.cz`. Novou podstránku přidej do sitemapy.
 - `fonts/` – BenguiatStd-Medium, Futura Medium. Obrázky: `fenixlogo.png` (logo v patičce), `fenixfotka.webp` (fotka v hero, na webu s průhledností 50 % přes tmavé pozadí), `favicon.png`, `thumbnail.png`.
-- `piva/` – loga piv pro pás „Jaká piva točíme?“ (`radegast.png`, `pilsner-urquell.png`, `kozel.png`).
+- `piva/` – loga piv pro pás „Jaká piva čepujeme?“ (`radegast.png`, `pilsner-urquell.png`, `kozel.png`).
 
 ## Pravidla, která nesmíš porušit
 
