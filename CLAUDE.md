@@ -13,18 +13,20 @@ S majitelem komunikuj česky. Všechny texty na webu jsou česky.
 
 ## Soubory
 
-- `index.html` – celý hlavní web v jednom souboru: CSS v `<style>`, HTML, JavaScript dole. Sekce jsou označené komentáři (`/* ========== 04 / HERO ========== */`, `<!-- ========== NÁPOJOVÝ LÍSTEK ========== -->`, `// 01 / DATA & LOCAL STORAGE` …).
+- `index.html` – celý hlavní web v jednom souboru: CSS v `<style>`, HTML, JavaScript dole. Sekce jsou označené komentáři (`/* ========== 08 / HERO ========== */`, `<!-- ========== NÁPOJOVÝ LÍSTEK ========== -->`, `// 01 / DATA & LOCAL STORAGE` …).
 - `informace.html` – podstránka „Informace“ (právní údaje o provozovateli, prodej alkoholu, alergeny, spotřebitelské spory, osobní údaje a cookies). Používá stejné CSS jako hlavní stránka (zkopírované v jejím `<style>`); změny designu sdílených částí (navigace, patička) proveď v obou souborech.
 - `vercel.json` – `cleanUrls: true`, `trailingSlash: false`.
 - `robots.txt`, `sitemap.xml` – doména `https://www.fenixbar.cz`. Novou podstránku přidej do sitemapy.
-- `fonts/` – BenguiatStd-Medium, Futura Medium. Obrázky: `fenixlogo.png`, `fenixfotka.png`, `favicon.png`, `thumbnail.png`.
+- `fonts/` – BenguiatStd-Medium, Futura Medium. Obrázky: `fenixlogo.png` (logo v patičce), `fenixfotka.png` (fotka v hero), `favicon.png`, `thumbnail.png`.
+- `piva/` – loga piv pro pás „Jaká piva točíme?“ (`radegast.png`, `pilsner-urquell.png`, `kozel.png`).
 
 ## Pravidla, která nesmíš porušit
 
 - **Čisté adresy:** odkazy piš jako `/` a `/informace`, nikdy `index.html` ani `informace.html`. Odkazy na sekce hlavní stránky z podstránky: `/#menu` apod. Skript „CLEAN URLS“ na konci obou stránek posouvá na sekce bez `#` v adresním řádku – zachovej ho.
 - **Cookiebot musí zůstat první `<script>` v `<head>`** na všech stránkách (hned za `<meta charset>`). V patičce je odkaz „Nastavení cookies“ (`javascript:Cookiebot.renew()`). Nová stránka musí mít obojí.
-- **Navigace:** položky Novinky, Nápojový lístek, O nás, Rezervace, Informace – v hlavičce (desktop i mobilní menu) i v patičce, na všech stránkách.
-- **Hero:** výška `clamp(440px, calc(100svh - 140px), 680px)`, aby byl hned pod ním vidět oranžový běžící pás. Pro nízké obrazovky na šířku je blok `HERO: LOW / LANDSCAPE SCREENS` na konci CSS.
+- **Navigace:** položky Novinky, Nápojový lístek, O nás, Rezervace, Informace – v hlavičce i v patičce, na všech stránkách. Hlavička je vycentrovaná bez loga; na mobilu se položky zalomí do dvou řádků (samostatné mobilní menu není).
+- **Hero:** na počítači (šířka od 1024 px) má výšku 939 px – rozhodnutí majitele. Na menších obrazovkách `clamp(440px, calc(100svh - 140px), 680px)`, aby byl hned pod ním vidět oranžový běžící pás. Pro nízké obrazovky na šířku je blok `HERO: LOW / LANDSCAPE SCREENS` na konci CSS.
+- **Barvy:** oranžová `#ff6323`, světlý text warm ivory `#ffdfa1`, pozadí `#0e0804`. Animace (pásy, gradient v pozadí, odhalování sekcí) se vypínají při `prefers-reduced-motion`.
 
 ## Nápojový lístek
 
