@@ -25,7 +25,7 @@ S majitelem komunikuj česky. Všechny texty na webu jsou česky.
 - **Čisté adresy:** odkazy piš jako `/` a `/informace`, nikdy `index.html` ani `informace.html`. Odkazy na sekce hlavní stránky z podstránky: `/#menu` apod. Skript „CLEAN URLS“ na konci obou stránek posouvá na sekce bez `#` v adresním řádku – zachovej ho.
 - **Cookiebot musí zůstat první `<script>` v `<head>`** na všech stránkách (hned za `<meta charset>`). V patičce je odkaz „Nastavení cookies“ (`javascript:Cookiebot.renew()`). Nová stránka musí mít obojí.
 - **Navigace:** položky Novinky, Nápojový lístek, O nás, Rezervace, Informace – v hlavičce i v patičce, na všech stránkách. Hlavička je vycentrovaná bez loga; na mobilu se položky zalomí do dvou řádků (samostatné mobilní menu není).
-- **Hero:** na počítači (šířka od 1024 px) má výšku 939 px – rozhodnutí majitele. Na menších obrazovkách `clamp(440px, calc(100svh - 140px), 680px)`, aby byl hned pod ním vidět oranžový běžící pás. Pro nízké obrazovky na šířku je blok `HERO: LOW / LANDSCAPE SCREENS` na konci CSS.
+- **Hero:** vyplňuje celou obrazovku pod hlavičkou (`calc(100svh - var(--hdr))`, výšku hlavičky `--hdr` nastavuje skript) – rozhodnutí majitele. Oranžový běžící pás je proto až pod okrajem obrazovky. Pro nízké obrazovky na šířku je blok `HERO: LOW / LANDSCAPE SCREENS` na konci CSS (menší logo a mezery).
 - **Barvy:** oranžová `#ff6323`, světlý text warm ivory `#ffdfa1`, pozadí `#0e0804`. Animace (pásy, gradient v pozadí, odhalování sekcí) se vypínají při `prefers-reduced-motion`.
 
 ## Nápojový lístek

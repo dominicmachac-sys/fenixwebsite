@@ -251,18 +251,15 @@ section[id] { scroll-margin-top: 72px; }
 /* ========== 08 / HERO ========== */
 #hero {
   position: relative;
-  /* the owner chose a 939px hero on desktop (see the media query below) */
-  min-height: clamp(440px, calc(100vh - 140px), 680px);
-  min-height: clamp(440px, calc(100svh - 140px), 680px);
+  /* owner's decision: the hero fills the whole screen under the header (--hdr is set by JS) */
+  min-height: calc(100vh - var(--hdr, 75px));
+  min-height: calc(100svh - var(--hdr, 75px));
   display: flex;
   align-items: center;
   justify-content: center;
   text-align: center;
   padding: 64px var(--pad-r) 64px var(--pad-l);
   background: linear-gradient(180deg, rgba(14,8,4,.55), rgba(14,8,4,.78)), url("fenixfotka.png") center / cover no-repeat;
-}
-@media (min-width: 1024px) and (min-height: 600px) {
-  #hero { height: 939px; }
 }
 .hero-inner { max-width: 900px; display: flex; flex-direction: column; align-items: center; gap: 20px; }
 .hero-tag { margin: 0; font-weight: 500; font-size: 15px; letter-spacing: .5em; text-transform: uppercase; color: var(--orange); }
@@ -527,8 +524,6 @@ section[id] { scroll-margin-top: 72px; }
 /* ========== HERO: LOW / LANDSCAPE SCREENS ========== */
 @media (max-height: 560px) and (orientation: landscape) {
   #hero {
-    min-height: calc(100vh - 80px);
-    min-height: calc(100svh - 80px);
     padding-top: 32px;
     padding-bottom: 32px;
   }
@@ -983,6 +978,14 @@ function saveMenu() {
     txt.textContent = '✏ Režim úprav — klikněte na libovolný název nebo cenu a upravte ji';
   }, 2000);
 }
+
+// 04b / HERO HEIGHT: hero fills the screen below the header
+(function () {
+  var hd = document.querySelector('.site-header');
+  function setHdr() { document.documentElement.style.setProperty('--hdr', hd.offsetHeight + 'px'); }
+  setHdr();
+  window.addEventListener('resize', setHdr);
+})();
 
 // 05 / MOBILE NAVIGATION
 // The navigation wraps on small screens; there is no separate mobile menu any more.
