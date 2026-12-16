@@ -300,6 +300,17 @@ section[id] { scroll-margin-top: 72px; }
 .tape-half span { padding-right: 40px; }
 .tape-half .sep { opacity: .45; }
 @keyframes tape { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+/* phones: a smaller tape so it matches the hero texts (owner's request) */
+@media (max-width: 480px) {
+  .tape { padding: 8px 0; }
+  .tape-track { font-size: 15px; letter-spacing: .06em; }
+  .tape-half span { padding-right: 22px; }
+}
+@media (max-height: 560px) and (orientation: landscape) {
+  .tape { padding: 8px 0; }
+  .tape-track { font-size: 16px; }
+  .tape-half span { padding-right: 26px; }
+}
 
 /* ========== 10 / NEWS ========== */
 #news { background: rgba(22,12,6,.55); }
