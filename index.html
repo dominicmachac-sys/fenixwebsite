@@ -259,12 +259,13 @@ section[id] { scroll-margin-top: 72px; }
   justify-content: center;
   text-align: center;
   padding: 64px var(--pad-r) 64px var(--pad-l);
-  background: linear-gradient(180deg, rgba(14,8,4,.55), rgba(14,8,4,.78)), url("fenixfotka.png") center / cover no-repeat;
+  /* photo at full strength, no dark overlay (owner's choice) */
+  background: #0e0804 url("fenixfotka.png") center / cover no-repeat;
 }
 .hero-inner { max-width: 900px; display: flex; flex-direction: column; align-items: center; gap: 20px; }
-.hero-tag { margin: 0; font-weight: 500; font-size: 15px; letter-spacing: .5em; text-transform: uppercase; color: var(--orange); }
+.hero-tag { text-shadow: 0 1px 10px rgba(14,8,4,.9); margin: 0; font-weight: 500; font-size: 15px; letter-spacing: .5em; text-transform: uppercase; color: var(--orange); }
 .hero-logo { display: block; width: min(600px, 85vw); height: auto; filter: drop-shadow(0 0 40px rgba(255,99,35,.35)); }
-.hero-text { margin: 0; font-size: 18px; color: var(--ivory); max-width: 560px; }
+.hero-text { margin: 0; font-size: 18px; color: var(--ivory); max-width: 560px; text-shadow: 0 1px 12px rgba(14,8,4,.9), 0 0 2px rgba(14,8,4,.8); }
 .hero-btns { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 8px; }
 @media (max-width: 480px) {
   #hero { padding-top: 40px; padding-bottom: 40px; }
