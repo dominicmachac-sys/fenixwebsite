@@ -371,10 +371,11 @@ section[id] { scroll-margin-top: 72px; }
 .tab:hover { border-color: var(--orange); color: var(--orange); }
 .tab.on, .tab.on:hover { background: var(--orange); color: var(--dark); border-color: var(--orange); font-weight: 600; }
 .panel { display: none; }
-.panel.on { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(420px, 100%), 1fr)); gap: 40px 64px; align-items: start; }
-.mcat { min-width: 0; }
+/* categories flow into two columns (no empty gaps under short categories) */
+.panel.on { display: block; columns: 2 420px; column-gap: 64px; }
+.mcat { min-width: 0; margin-bottom: 40px; break-inside: avoid; }
 /* a tab with a single category: spread its items over two columns */
-.mcat:only-of-type { grid-column: 1 / -1; }
+.mcat:only-of-type { column-span: all; }
 .mcat:only-of-type .items-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(420px, 100%), 1fr)); column-gap: 64px; }
 .mcat-hd { display: flex; align-items: center; gap: 16px; margin-bottom: 12px; }
 .mcat-name {
