@@ -43,5 +43,5 @@ S majitelem komunikuj česky. Všechny texty na webu jsou česky.
 
 ## Co nedělat
 
-- Nevymýšlej recenze, citace hostů ani jiný obsah, který by vypadal jako skutečný. Recenze z Google byly zvažovány a zamítnuty – nepřidávej je.
+- Nevymýšlej recenze, citace hostů ani jiný obsah, který by vypadal jako skutečný. Recenze z Google jsou na webu jen jako odkazy (box „Byli jste u nás?“ v sekci Rezervace: napsat recenzi `https://g.page/r/CTMmXbLRjhDAEAE/review`, přečíst recenze na profilu v Mapách). Texty recenzí na web nekopíruj a nevkládej widgety ani Google API bez dohody.
 - Nepřidávej sledovací skripty (Google Analytics, Meta Pixel …) bez dohody; Cookiebot je musí blokovat a text o osobních údajích na `informace.html` je třeba upravit.
