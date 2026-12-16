@@ -270,10 +270,17 @@ section[id] { scroll-margin-top: 72px; }
 .hero-btns a { font-family: var(--serif); font-weight: 500; font-size: 17px; letter-spacing: .1em; }
 .hero-btns .btn-fill { padding: 15px 32px; }
 .hero-btns .btn-line { padding: 13px 30px; border-width: 2px; }
+/* phones: smaller logo, texts and buttons (owner: the hero block was too big on mobile) */
 @media (max-width: 480px) {
-  #hero { padding-top: 40px; padding-bottom: 40px; }
-  .hero-tag { font-size: 12px; letter-spacing: .35em; }
-  .hero-text { font-size: 16px; }
+  #hero { padding-top: 32px; padding-bottom: 32px; }
+  .hero-inner { gap: 14px; }
+  .hero-tag { font-size: 10px; letter-spacing: .3em; }
+  .hero-logo { width: min(260px, 66vw); }
+  .hero-text { font-size: 14px; line-height: 1.55; max-width: 300px; }
+  .hero-btns { gap: 10px; margin-top: 4px; }
+  .hero-btns a { font-size: 14px; }
+  .hero-btns .btn-fill { padding: 12px 22px; }
+  .hero-btns .btn-line { padding: 10px 20px; }
 }
 
 /* ========== 09 / RUNNING TAPE ========== */
@@ -533,18 +540,18 @@ section[id] { scroll-margin-top: 72px; }
   }
   .hero-inner { gap: 8px; }
   .hero-btns { margin-top: 2px; }
-  .hero-btns a { padding-top: 12px; padding-bottom: 12px; }
-  .hero-logo { width: auto; max-width: min(600px, 85vw); max-height: 22vh; max-height: 22svh; }
-  .hero-text { font-size: 15px; }
+  .hero-tag { font-size: 11px; letter-spacing: .3em; }
+  .hero-btns a { font-size: 14px; }
+  .hero-btns .btn-fill { padding: 11px 22px; }
+  .hero-btns .btn-line { padding: 9px 20px; }
+  .hero-logo { width: auto; max-width: min(600px, 85vw); max-height: 18vh; max-height: 18svh; }
+  .hero-text { font-size: 14px; }
 }
 
 /* ========== HERO: SMALL PHONES (hero + tape must fit the first screen) ========== */
 @media (max-width: 480px) and (max-height: 700px) and (orientation: portrait) {
   #hero { padding-top: 16px; padding-bottom: 16px; }
-  .hero-inner { gap: 12px; }
-  .hero-tag { font-size: 12px; }
-  .hero-text { font-size: 15px; }
-  .hero-btns a { padding-top: 12px; padding-bottom: 12px; }
+  .hero-inner { gap: 10px; }
 }
 
 /* ========== REDUCED MOTION ========== */
