@@ -17,7 +17,7 @@ S majitelem komunikuj česky. Všechny texty na webu jsou česky.
 - `informace.html` – podstránka „Informace“ (právní údaje o provozovateli, prodej alkoholu, alergeny, spotřebitelské spory, osobní údaje a cookies). Používá stejné CSS jako hlavní stránka (zkopírované v jejím `<style>`); změny designu sdílených částí (navigace, patička) proveď v obou souborech.
 - `vercel.json` – `cleanUrls: true`, `trailingSlash: false`.
 - `robots.txt`, `sitemap.xml` – doména `https://www.fenixbar.cz`. Novou podstránku přidej do sitemapy.
-- `fonts/` – BenguiatStd-Medium, Futura Medium. Obrázky: `fenixlogo.png` (logo v patičce), `fenixfotka.jpg` (fotka v hero, na webu s průhledností 40 % přes tmavé pozadí), `favicon.png`, `thumbnail.png`.
+- `fonts/` – BenguiatStd-Medium, Futura Medium. Obrázky: `fenixlogo.png` (logo v patičce), `fenixfotka.webp` (fotka v hero, na webu s průhledností 50 % přes tmavé pozadí), `favicon.png`, `thumbnail.png`.
 - `piva/` – loga piv pro pás „Jaká piva točíme?“ (`radegast.png`, `pilsner-urquell.png`, `kozel.png`).
 
 ## Pravidla, která nesmíš porušit
@@ -25,7 +25,7 @@ S majitelem komunikuj česky. Všechny texty na webu jsou česky.
 - **Čisté adresy:** odkazy piš jako `/` a `/informace`, nikdy `index.html` ani `informace.html`. Odkazy na sekce hlavní stránky z podstránky: `/#menu` apod. Skript „CLEAN URLS“ na konci obou stránek posouvá na sekce bez `#` v adresním řádku – zachovej ho.
 - **Cookiebot musí zůstat první `<script>` v `<head>`** na všech stránkách (hned za `<meta charset>`). V patičce je odkaz „Nastavení cookies“ (`javascript:Cookiebot.renew()`). Nová stránka musí mít obojí.
 - **Navigace:** položky Novinky, Nápojový lístek, O nás, Rezervace, Informace – v hlavičce i v patičce, na všech stránkách. Hlavička je vycentrovaná bez loga; na mobilu se položky zalomí do dvou řádků (samostatné mobilní menu není).
-- **Hero:** vyplňuje celou obrazovku pod hlavičkou (`calc(100svh - var(--hdr))`, výšku hlavičky `--hdr` nastavuje skript) – rozhodnutí majitele. Oranžový běžící pás je proto až pod okrajem obrazovky. Pro nízké obrazovky na šířku je blok `HERO: LOW / LANDSCAPE SCREENS` na konci CSS (menší logo a mezery).
+- **Hero:** hero spolu s oranžovým běžícím pásem vyplní přesně první obrazovku pod hlavičkou (`calc(100svh - var(--hdr) - var(--tape))`, výšku hlavičky `--hdr` a pásu `--tape` nastavuje skript) – rozhodnutí majitele. První obrazovka tedy končí hned pod pásem. Pro nízké obrazovky na šířku je blok `HERO: LOW / LANDSCAPE SCREENS` na konci CSS (menší logo a mezery).
 - **Barvy:** oranžová `#ff6323`, světlý text warm ivory `#ffdfa1`, pozadí `#0e0804`. Animace (pásy, gradient v pozadí, odhalování sekcí) se vypínají při `prefers-reduced-motion`.
 
 ## Nápojový lístek
