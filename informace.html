@@ -14,7 +14,7 @@
     <link rel="stylesheet" href="https://use.typekit.net/hbi3zst.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Jost:wght@300..700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
     <script>
   window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
     </script>
@@ -32,6 +32,8 @@
   --ink: #2a1206;
   --line: rgba(255,99,35,.22);
   --serif: "itc-benguiat", "Playfair Display", serif;
+  /* text font: Jost (a Futura-style face, like "PUB & MUSIC BAR" in the logo), chosen to go with Benguiat */
+  --sans: Jost, "Futura", "Century Gothic", system-ui, sans-serif;
   --wrap: 1240px;
   /* fluid side margin, respects phone notches */
   --gutter: clamp(20px, 4vw, 32px);
@@ -46,8 +48,8 @@ body {
   margin: 0;
   background: var(--dark);
   color: var(--ivory);
-  font-family: Inter, system-ui, sans-serif;
-  font-size: 16px;
+  font-family: var(--sans);
+  font-size: 17px;
   line-height: 1.6;
 }
 img { max-width: 100%; }
@@ -136,17 +138,86 @@ section[id] { scroll-margin-top: 72px; }
 .navlink:hover, .navlink:focus-visible, .navlink[aria-current="page"] { color: var(--orange); }
 .navlink:hover::after, .navlink:focus-visible::after, .navlink[aria-current="page"]::after { transform: scaleX(1); }
 .navlink:active { color: var(--orange-hi); }
-@media (max-width: 640px) {
-  .site-header { position: relative; }
-  .site-nav { gap: 0 18px; padding-top: 8px; padding-bottom: 8px; }
-  .navlink { font-size: 12px; letter-spacing: .1em; padding: 10px 0; }
-  section[id] { scroll-margin-top: 0; }
-}
-@media (max-height: 560px) and (orientation: landscape) {
-  .site-header { position: relative; }
-  .site-nav { padding-top: 4px; padding-bottom: 4px; }
-  .navlink { padding: 8px 0; }
-  section[id] { scroll-margin-top: 0; }
+/* logo + burger bar: only on phones */
+.hdr-bar { display: none; }
+
+/* ========== 04b / MOBILE MENU (phones: logo left, burger right, menu drops down) ========== */
+@media (max-width: 640px), (max-height: 560px) and (orientation: landscape) {
+  .hdr-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 10px var(--pad-r) 10px var(--pad-l);
+  }
+  .hdr-logo { display: block; line-height: 0; }
+  .hdr-logo img { display: block; height: 34px; width: auto; }
+  .burger {
+    position: relative;
+    width: 44px;
+    height: 44px;
+    margin-right: -10px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .burger span {
+    position: absolute;
+    left: 11px;
+    width: 22px;
+    height: 2px;
+    border-radius: 1px;
+    background: var(--ivory);
+    transition: transform .3s cubic-bezier(.2,.7,.2,1), opacity .2s ease, background-color .25s ease;
+  }
+  .burger span:nth-child(1) { top: 15px; }
+  .burger span:nth-child(2) { top: 21px; }
+  .burger span:nth-child(3) { top: 27px; }
+  .burger:hover span, .burger:focus-visible span { background: var(--orange); }
+  .burger:focus-visible { outline: 2px solid var(--orange); outline-offset: 2px; border-radius: 4px; }
+  .menu-open .burger span:nth-child(1) { transform: translateY(6px) rotate(45deg); }
+  .menu-open .burger span:nth-child(2) { opacity: 0; }
+  .menu-open .burger span:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
+
+  .site-nav {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    max-width: none;
+    flex-direction: column;
+    flex-wrap: nowrap;
+    align-items: stretch;
+    gap: 0;
+    padding: 6px var(--pad-r) 18px var(--pad-l);
+    background: var(--dark);
+    border-bottom: 1px solid var(--line);
+    box-shadow: 0 18px 30px rgba(0,0,0,.45);
+    visibility: hidden;
+    opacity: 0;
+    transform: translateY(-8px);
+    transition: opacity .25s ease, transform .3s cubic-bezier(.2,.7,.2,1), visibility 0s linear .3s;
+    max-height: calc(100vh - 60px);
+    max-height: calc(100svh - 60px);
+    overflow-y: auto;
+  }
+  .menu-open .site-nav {
+    visibility: visible;
+    opacity: 1;
+    transform: none;
+    transition: opacity .25s ease, transform .3s cubic-bezier(.2,.7,.2,1), visibility 0s;
+  }
+  .navlink {
+    font-size: 15px;
+    letter-spacing: .16em;
+    padding: 15px 0;
+    border-bottom: 1px solid rgba(255,99,35,.14);
+  }
+  .navlink:last-child { border-bottom: 0; }
+  .navlink::after { display: none; }
+  section[id] { scroll-margin-top: var(--hdr, 64px); }
 }
 
 /* ========== 05 / BUTTONS ========== */
@@ -229,7 +300,11 @@ section[id] { scroll-margin-top: 72px; }
   <body>
     <!-- ========== HLAVNÍ NAVIGACE ========== -->
     <header class="site-header">
-      <nav class="site-nav" aria-label="Hlavní navigace">
+      <div class="hdr-bar">
+        <a class="hdr-logo" href="/" aria-label="FÉNIX Pub &amp; Music Bar – úvodní stránka"><img src="fenixlogo.png" alt="" width="1224" height="428"></a>
+        <button class="burger" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Otevřít menu"><span></span><span></span><span></span></button>
+      </div>
+      <nav class="site-nav" id="site-nav" aria-label="Hlavní navigace">
         <a class="navlink" href="/#news">Novinky</a>
         <a class="navlink" href="/#menu">Nápojový lístek</a>
         <a class="navlink" href="/#about">O nás</a>
@@ -291,6 +366,28 @@ section[id] { scroll-margin-top: 72px; }
       </footer>
     </div>
     <script>
+// 00 / MOBILE NAVIGATION: on phones the header shows the logo and a burger button that opens the menu
+var closeMobileMenu = (function () {
+  var hd = document.querySelector('.site-header');
+  var btn = document.querySelector('.burger');
+  var navEl = document.getElementById('site-nav');
+  if (!hd || !btn || !navEl) return function () {};
+  function setOpen(open) {
+    hd.classList.toggle('menu-open', open);
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    btn.setAttribute('aria-label', open ? 'Zavřít menu' : 'Otevřít menu');
+  }
+  btn.addEventListener('click', function () { setOpen(!hd.classList.contains('menu-open')); });
+  navEl.addEventListener('click', function (e) { if (e.target.closest('a')) setOpen(false); });
+  document.addEventListener('click', function (e) { if (!hd.contains(e.target)) setOpen(false); });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && hd.classList.contains('menu-open')) { setOpen(false); btn.focus(); }
+  });
+  // back on a wide screen the menu is always shown, so drop the open state
+  window.addEventListener('resize', function () { if (btn.offsetParent === null) setOpen(false); });
+  return function () { setOpen(false); };
+})();
+
 // 01 / // REVEAL ON SCROLL: sections and cards slide in as they come into view
 (function () {
   if (!('IntersectionObserver' in window)) return;
