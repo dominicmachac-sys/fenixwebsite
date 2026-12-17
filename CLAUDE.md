@@ -24,8 +24,9 @@ S majitelem komunikuj česky. Všechny texty na webu jsou česky.
 
 - **Čisté adresy:** odkazy piš jako `/` a `/informace`, nikdy `index.html` ani `informace.html`. Odkazy na sekce hlavní stránky z podstránky: `/#menu` apod. Skript „CLEAN URLS“ na konci obou stránek posouvá na sekce bez `#` v adresním řádku – zachovej ho.
 - **Cookiebot musí zůstat první `<script>` v `<head>`** na všech stránkách (hned za `<meta charset>`). V patičce je odkaz „Nastavení cookies“ (`javascript:Cookiebot.renew()`). Nová stránka musí mít obojí.
-- **Navigace:** položky Novinky, Nápojový lístek, O nás, Rezervace, Informace – v hlavičce i v patičce, na všech stránkách. Hlavička je vycentrovaná bez loga; na mobilu se položky zalomí do dvou řádků (samostatné mobilní menu není).
+- **Navigace:** položky Novinky, Nápojový lístek, O nás, Rezervace, Informace – v hlavičce i v patičce, na všech stránkách. Na počítači a tabletu je hlavička vycentrovaná bez loga. Na mobilu (do 640 px a nízké obrazovky na šířku) je v hlavičce vlevo logo FÉNIX (`fenixlogo.png`) a vpravo burger menu, které vysune navigaci (skript `MOBILE NAVIGATION`, funkce `closeMobileMenu()` je volaná i ze skriptu CLEAN URLS).
 - **Hero:** hero spolu s oranžovým běžícím pásem vyplní přesně první obrazovku pod hlavičkou (`calc(100svh - var(--hdr) - var(--tape))`, výšku hlavičky `--hdr` a pásu `--tape` nastavuje skript) – rozhodnutí majitele. První obrazovka tedy končí hned pod pásem. Pro nízké obrazovky na šířku je blok `HERO: LOW / LANDSCAPE SCREENS` na konci CSS (menší logo a mezery).
+- **Písma:** nadpisy a tlačítka Benguiat (Typekit `itc-benguiat`, proměnná `--serif`), texty Jost z Google Fonts (proměnná `--sans`).
 - **Barvy:** oranžová `#ff6323`, světlý text warm ivory `#ffdfa1`, pozadí `#0e0804`. Animace (pásy, gradient v pozadí, odhalování sekcí) se vypínají při `prefers-reduced-motion`.
 
 ## Nápojový lístek
